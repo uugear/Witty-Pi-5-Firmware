@@ -635,7 +635,8 @@ bool convert_wpi_to_act(const char* wpi_script_path, const char* act_script_path
     // Load the .wpi file content to RAM
     char* wpi_content = NULL;
     size_t wpi_size = 0;
-    Action actions[WPI_MAX_ACTIONS];
+    /* 4096 * sizeof(Action) = 64 KiB; keep out of the RP2350 main stack. */
+    static Action actions[WPI_MAX_ACTIONS];
     int num_actions = 0;
     
     fr = f_open(&wpi_file, wpi_script_path, FA_READ);
